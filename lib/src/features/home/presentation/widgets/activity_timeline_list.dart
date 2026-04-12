@@ -19,7 +19,6 @@ class ActivityTimelineSection extends StatelessWidget {
           ),
           const SizedBox(height: 16),
 
-          // લિસ્ટ આઈટમ્સ
           _buildActivityItem(
             title: "Paid to Mangroliya Tea Shop",
             subtitle: "PAID • Tea Purchase • 2:30 PM",
@@ -48,7 +47,6 @@ class ActivityTimelineSection extends StatelessWidget {
             bgColor: Colors.orange.shade50,
           ),
 
-          // Load More Button
           const SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
@@ -65,7 +63,6 @@ class ActivityTimelineSection extends StatelessWidget {
     );
   }
 
-  // એક સિંગલ એક્ટિવિટી આઈટમ બનાવવા માટેનું હેલ્પર ફંક્શન
   Widget _buildActivityItem({
     required String title,
     required String subtitle,

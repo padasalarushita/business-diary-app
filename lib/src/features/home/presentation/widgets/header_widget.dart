@@ -43,7 +43,6 @@ class HeaderWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          // તારીખ અને નોટિફિકેશન બાર
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(

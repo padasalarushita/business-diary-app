@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class VendorModel {
   final String name;
   final String lastTransaction;
@@ -6,7 +7,6 @@ class VendorModel {
   final String logoPath;
   final String category;
   final bool isPaymentPending;
-// ઉમેરો: લોગોના બેકગ્રાઉન્ડ કલર માટે
 
   VendorModel({
     required this.name,
@@ -15,6 +15,5 @@ class VendorModel {
     required this.logoPath,
     required this.category,
     this.isPaymentPending = true,
-     // લોગો મુજબ કલર સેટ કરવો
   });
 }

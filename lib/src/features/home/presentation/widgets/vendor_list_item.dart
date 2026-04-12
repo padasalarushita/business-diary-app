@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../models/vendor_model.dart';
-// તમારા મોડેલને ઇમ્પોર્ટ કરો
-// import 'package:your_app/models/vendor_model.dart';
+import '../../models/vendor_model.dart';
+
+
 
 class VendorListItem extends StatelessWidget {
-  final VendorModel vendor; // આખું મોડેલ પાસ કરવું બેસ્ટ પ્રેક્ટિસ છે
+  final VendorModel vendor;
 
   const VendorListItem({super.key, required this.vendor});
 
@@ -25,7 +25,6 @@ class VendorListItem extends StatelessWidget {
         children: [
           Row(
             children: [
-              // ૧. logoPath નો ઉપયોગ
               Container(
                 height: 45, width: 45,
                 decoration: BoxDecoration(
@@ -39,9 +38,7 @@ class VendorListItem extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ૨. name નો ઉપયોગ
                     Text(vendor.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    // ૩. lastTransaction નો ઉપયોગ
                     Text("Last: ${vendor.lastTransaction}",
                         style: const TextStyle(color: Colors.grey, fontSize: 12)),
                   ],
@@ -54,11 +51,9 @@ class VendorListItem extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // ૪. amountOwed નો ઉપયોગ
               Text("₹${vendor.amountOwed}",
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.red)),
 
-              // ૫. isPaymentPending (Status) મુજબ બટન
               if (vendor.isPaymentPending)
                 ElevatedButton(
                   onPressed: () {},

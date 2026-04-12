@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/summary_model.dart';
+
+import '../../models/summary_model.dart';
 
 class BusinessSummarySection extends StatelessWidget {
-  // હવે આપણે ફક્ત લિસ્ટ અને પેન્ડિંગ કાઉન્ટ જ લઈશું
   final List<SummaryModel> summaries;
   final int pendingCount;
 
@@ -19,7 +19,6 @@ class BusinessSummarySection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ૧. ટાઇટલ અને View All
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -40,14 +39,11 @@ class BusinessSummarySection extends StatelessWidget {
 
           const SizedBox(height: 12),
 
-          // ૨. ડાયનેમિક કાર્ડ્સ (summaries લિસ્ટ માંથી)
-          // અહીં આપણે Row ની અંદર map નો ઉપયોગ કરીને બધા જ કાર્ડ્સ બતાવીશું
           Row(
             children: summaries.map((item) {
               return Expanded(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    // છેલ્લા કાર્ડ સિવાય બધામાં જમણી બાજુ જગ્યા આપવી
                     right: summaries.indexOf(item) != summaries.length - 1 ? 16 : 0,
                   ),
                   child: _SummaryCard(
@@ -65,7 +61,6 @@ class BusinessSummarySection extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // ૩. Pending Customers કાર્ડ (મોટું કાર્ડ)
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -109,7 +104,6 @@ class BusinessSummarySection extends StatelessWidget {
   }
 }
 
-// સિંગલ નાના કાર્ડ માટે પ્રાઇવેટ વિજેટ (આ સેમ રહેશે)
 class _SummaryCard extends StatelessWidget {
   final String title, amount, subtitle;
   final IconData icon;

@@ -12,21 +12,19 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       emit(DashboardLoading());
 
       try {
-        // ડેટા લોડ થતો હોય તેવો અનુભવ આપવા માટે થોડો સમય થોભો
         await Future.delayed(const Duration(seconds: 1));
 
-        // અહીં DashboardLoaded ના બધા પેરામીટર્સ સાચા ક્રમમાં આપવા
         emit(DashboardLoaded(
           businessName: "Mangroliya Tea Shop",
           receiveAmount: "12,450",
-          collectedAmount: "2,150", // આ ફિલ્ડ ઉમેરવું જરૂરી છે
+          collectedAmount: "2,150",
           pendingCount: 28,
           vendors: [
             VendorModel(
               name: 'Shree Water Supply',
-              lastTransaction: '2 days ago',      // ફિલ્ડનું નામ મોડેલ મુજબ રાખવું
-              amountOwed: '240',           // સ્ટ્રિંગમાં રકમ આપવી
-              logoPath: 'assets/water.png', // મોડેલ મુજબ ફિલ્ડ
+              lastTransaction: '2 days ago',
+              amountOwed: '240',
+              logoPath: 'assets/water.png',
               category: 'Water',
               isPaymentPending: true,
             ),

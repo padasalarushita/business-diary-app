@@ -8,12 +8,12 @@ class QuickActionsGrid extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: GridView.count(
-        shrinkWrap: true, // કન્ટેન્ટ મુજબ હાઈટ લેશે
-        physics: const NeverScrollableScrollPhysics(), // પેજ સાથે જ સ્ક્રોલ થશે
-        crossAxisCount: 2, // એક લાઈનમાં ૨ બટન
-        crossAxisSpacing: 12, // આડી જગ્યા
-        mainAxisSpacing: 12, // ઊભી જગ્યા
-        childAspectRatio: 2.1, // બટનનો આકાર સેટ કરવા
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 2.1,
         children: [
           _ActionCard(
             title: "Add Entry",

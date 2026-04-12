@@ -1,10 +1,10 @@
-import 'package:business_diary/screens/main_screen.dart';
+import 'package:business_diary/src/features/home/presentation/pages/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'bloc/dashboard_bloc.dart';
-import 'bloc/dashboard_event.dart'; // આ ઈમ્પોર્ટ ચેક કરી લેવો
-import 'bloc/nav_bloc.dart';
+import 'package:business_diary/src/features/home/bloc/dashboard_bloc.dart';
+import 'package:business_diary/src/features/home/bloc/dashboard_event.dart';
+import 'src/features/home/bloc/nav_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,12 +17,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // ૧. નેવિગેશન માટે
         BlocProvider<NavBloc>(
           create: (context) => NavBloc(),
         ),
 
-        // ૨. ડેટા લોડ કરવા માટે (અહીં BlocProvider લખવું જરૂરી છે)
+
         BlocProvider<DashboardBloc>(
           create: (context) => DashboardBloc()..add(LoadDashboardData()),
         ),
@@ -31,7 +30,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           primarySwatch: Colors.blue,
-          useMaterial3: true, // નવી ડિઝાઇન માટે આ સારું રહેશે
+          useMaterial3: true,
         ),
         home:  MainScreen(),
       ),

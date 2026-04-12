@@ -16,7 +16,7 @@ class QuickNavigationGrid extends StatelessWidget {
           GridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 4, // એક લાઈનમાં ૪ આઈકોન
+            crossAxisCount: 4,
             mainAxisSpacing: 20,
             crossAxisSpacing: 10,
             children: [
